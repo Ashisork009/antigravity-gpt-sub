@@ -1,9 +1,9 @@
-# Windows 原生订阅模型插件（v0.6.0）
+# Windows 原生订阅模型插件（v0.6.1）
 
-本包适配 **Antigravity 2.36.0**（默认定位 `%LOCALAPPDATA%\Programs\antigravity`，并自动读取官方 NSIS 安装器注册表 `HKCU\Software\121a0be4-63bd-531e-acf8-fc3924c7e984\InstallLocation` 以兼容自定义安装目录；仅校验宿主版本号与代码注入锚点，不强校验宿主整包哈希，可与汉化补丁等第三方本地补丁共存）。安装器需要 Python 3.11 或更高版本。日常运行使用 Antigravity 自带的 Electron、语言服务及官方 sidecar JavaScript 运行时，不依赖系统 Node 或单独启动的代理。
+本包适配 **Antigravity 2.38.0**（默认定位 `%LOCALAPPDATA%\Programs\antigravity`，并自动读取官方 NSIS 安装器注册表 `HKCU\Software\121a0be4-63bd-531e-acf8-fc3924c7e984\InstallLocation` 以兼容自定义安装目录；仅校验宿主版本号与代码注入锚点，不强校验宿主整包哈希，可与汉化补丁等第三方本地补丁共存）。安装器需要 Python 3.11 或更高版本。日常运行使用 Antigravity 自带的 Electron、语言服务及官方 sidecar JavaScript 运行时，不依赖系统 Node 或单独启动的代理。
 
-## v0.6.0 核心改进
-- **Antigravity 2.36.0 适配与自定义/跨目录迁移**：同步更新前端覆盖层锚点，通过官方安装注册表与默认路径联合定位桌面端目录，支持默认目录及自定义安装目录之间的无缝升级与旧收据归档。
+## v0.6.1 / v0.6.0 核心改进
+- **Antigravity 2.38.0 适配与自定义/跨目录迁移**：适配 `2.38.0` 的 `dist/languageServer.js` 启动入口及前端覆盖层锚点，通过官方安装注册表与默认路径联合定位桌面端目录，支持从 `2.36.0` 等旧版宿主无缝升级与旧收据归档。
 - **256 MiB 本地请求体/SSE 兜底与 413 语义修复**：将本地路由请求体、压缩解压与 SSE 缓冲上限从 32 MiB 统一提升至 V8 安全上限 256 MiB，消除重媒体会话误杀原生 Gemini；超限时准确返回 `413 request_payload_too_large` 而非 `400` 或笼统报错。
 - **高负载 409 租约抗抖动加固**：放宽租约 TTL 至 30 秒、心跳超时至 10 秒，连续 2 次瞬时超时或上游目录非 401/403 抖动不误删租约与路由绑定，加固 Windows NTFS 读写竞态与时钟回拨容差；用户显式禁用插件或取消勾选模型时仍保持 200ms 级立即吊销。
 

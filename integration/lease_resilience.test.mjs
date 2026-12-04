@@ -25,7 +25,7 @@ const sampleUrls = {
 test('gate enforces 30s TTL, 5s NTP rollback tolerance, and retries transient Windows NTFS read contention', t => {
   assert.equal(ttlMs, 30000);
   assert.equal(clockSkewMs, 5000);
-  assert.equal(appVersion, '2.36.0');
+  assert.equal(appVersion, '2.38.0');
   const dir = tempDir(t);
   let now = 1_000_000;
   const gate = openGate(sampleUrls, dir, { clock: () => now });

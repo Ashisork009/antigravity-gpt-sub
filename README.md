@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Use your **ChatGPT / Codex subscription (Sign in with ChatGPT / SIWC)** natively inside **Google Antigravity (Windows `2.36.0`)** — with **GPT-6.2 Sol** and **GPT-6.2 Astra**, streaming reasoning summaries, **90%–98%+ prompt KV-cache hit rate**, native tool calling, subagents, Swarm, seamless cross-provider hot-switching, and a built-in toggleable bilingual collaboration workflow Skill.
+Use your **ChatGPT / Codex subscription (Sign in with ChatGPT / SIWC)** natively inside **Google Antigravity (Windows `2.38.0`)** — with **GPT-6.2 Sol** and **GPT-6.2 Astra**, streaming reasoning summaries, **90%–98%+ prompt KV-cache hit rate**, native tool calling, subagents, Swarm, seamless cross-provider hot-switching, and a built-in toggleable bilingual collaboration workflow Skill.
 
 No external proxy server, no separate API billing, compatible with third-party localization patches, and fully reversible with one click.
 
@@ -10,7 +10,7 @@ No external proxy server, no separate API billing, compatible with third-party l
 
 ## Highlights
 
-- **Native Antigravity `2.36.0` Integration**: Appears directly in Antigravity's model picker and Swarm roster as `codex-gpt-6.2-{sol,astra}-{low,medium,high,xhigh,max}`, with a built-in Settings sidecar panel to toggle models, choose reasoning levels, and manually refresh the catalog (transient network/proxy hiccups preserve cached models instead of clearing the picker).
+- **Native Antigravity `2.38.0` Integration (`v0.6.1`)**: Appears directly in Antigravity's model picker and Swarm roster as `codex-gpt-6.2-{sol,astra}-{low,medium,high,xhigh,max}`, with a built-in Settings sidecar panel to toggle models, choose reasoning levels, and manually refresh the catalog (transient network/proxy hiccups preserve cached models instead of clearing the picker).
 - **256 MiB Payload / SSE Ceiling & Accurate HTTP 413 Semantics (`v0.6.0`)**:
   - Raises the local loopback router body, decompression (`gzip`/`br`/`deflate`), and SSE event buffer cap from `32 MiB` to `256 MiB` (the highest safe ceiling below V8's `MAX_STRING_LENGTH`), eliminating false `HTTP 413` interruptions on media-heavy native Gemini sessions.
   - Reports explicit `413 request_payload_too_large` when the cap is exceeded (both raw and decompressed payloads) instead of masking it as `model_inference_failed` or `400 invalid_model_request`.
@@ -19,9 +19,9 @@ No external proxy server, no separate API billing, compatible with third-party l
   - Tolerates up to 2 consecutive transient heartbeat timeouts or non-`401/403` upstream catalog errors without dropping active GPT streams, while preserving immediate `200ms`-class revocation on explicit plugin disable, model deselection, or `401/403` auth revocation.
 - **Version-Only Host Verification, Patch Coexistence & Custom Path Discovery**:
   - Defaults to `%LOCALAPPDATA%\Programs\antigravity` and automatically reads Antigravity's official NSIS registry (`HKCU/HKLM\Software\121a0be4-63bd-531e-acf8-fc3924c7e984\InstallLocation`) so custom install directories also work seamlessly.
-  - Verifies Antigravity's version (`2.36.0`) and exact JS injection anchors rather than rigid whole-file hashes on `Antigravity.exe`, `language_server.exe`, or `app.asar`.
+  - Verifies Antigravity's version (`2.38.0`) and exact JS injection anchors rather than rigid whole-file hashes on `Antigravity.exe`, `language_server.exe`, or `app.asar`.
   - Dynamically extracts the embedded web bundle from your local `language_server.exe` and injects only `dist/languageServer.js` in `app.asar` — coexisting cleanly with third-party Chinese localization or UI patches across install, upgrade, rollback, and uninstall.
-  - Seamlessly migrates prior `2.35.x` installations after Antigravity auto-updates while preserving your ChatGPT login, model preferences, and Skill toggle.
+  - Seamlessly migrates prior `2.35.x` / `2.36.0` installations after Antigravity auto-updates while preserving your ChatGPT login, model preferences, and Skill toggle.
 - **Built-in Toggleable Bilingual Workflow Skill**:
   - Antigravity's native global skills are always mounted with no UI toggle; this plugin adds a **Collaboration Workflow Skill (`gpt-swarm-workflow`)** switch (OFF by default) and **Chinese / English** live language selector directly inside the Settings panel.
   - Covers GPT-6.2 Sol/Astra tier discipline (`high` default), over-defense review filtering, aesthetic & documentation ownership boundaries, adaptive Swarm sizing, and five specialist playbooks (large refactors, math modeling, 3D/CAD, frontend UI, deep technical research).
@@ -41,7 +41,7 @@ No external proxy server, no separate API billing, compatible with third-party l
 
 - **End Users (Prebuilt Release)**:
   - Windows 10 / 11
-  - Antigravity Desktop **`2.36.0`** (stock or third-party localized)
+  - Antigravity Desktop **`2.38.0`** (stock or third-party localized)
   - Python **`3.11+`** (standard library only; daily runtime uses Antigravity's built-in Electron/Node runtime — no system Node or background proxy needed)
 - **Building & Testing from Source**:
   - Python **`3.11+`**
@@ -51,9 +51,9 @@ No external proxy server, no separate API billing, compatible with third-party l
 
 ## Quick Start (Prebuilt Release)
 
-1. Download **`antigravity-gpt-sub-v0.6.0-windows.zip`** from the [Releases](https://github.com/Ashisork009/antigravity-gpt-sub/releases) page and extract the entire archive to a local folder.
+1. Download **`antigravity-gpt-sub-v0.6.1-windows.zip`** from the [Releases](https://github.com/Ashisork009/antigravity-gpt-sub/releases) page and extract the entire archive to a local folder.
 2. Double-click **`双击安装或管理.cmd`** (standard user permissions are recommended).
-3. Press **Enter** to let the installer gracefully close Antigravity, deploy or migrate to `v0.6.0`, and automatically relaunch Antigravity.
+3. Press **Enter** to let the installer gracefully close Antigravity, deploy or migrate to `v0.6.1`, and automatically relaunch Antigravity.
 4. Inside Antigravity, open **Customizations → Installed Plugins → Codex 订阅模型 → UI Plugins → 模型与推理等级 (Open in Side Panel)**, click **Continue with ChatGPT**, and sign in via OpenAI's official OAuth page.
 5. *(Optional)* In the same side panel, toggle **协作工作流 Skill** on and choose **中文** or **English** to mount `gpt-swarm-workflow` globally (takes effect on the next turn).
 
@@ -100,7 +100,7 @@ python -B integration/build.py
 
 ## Disclaimer
 
-This is an independent community integration project targeting Antigravity `2.36.0` on Windows. It is not affiliated with or endorsed by Google or OpenAI. Please comply with the respective Terms of Service when using this software.
+This is an independent community integration project targeting Antigravity `2.38.0` on Windows. It is not affiliated with or endorsed by Google or OpenAI. Please comply with the respective Terms of Service when using this software.
 
 ## License
 

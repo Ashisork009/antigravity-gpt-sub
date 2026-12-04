@@ -44,7 +44,7 @@ foreach ($root in $allowedRoots) {
     }
 }
 if (-not $matchedRoot) { throw 'Unexpected process tree' }
-if ((Get-Item -LiteralPath $appPath).VersionInfo.FileVersion -ne '2.36.0') { throw 'Unsupported build' }
+if ((Get-Item -LiteralPath $appPath).VersionInfo.FileVersion -ne '2.38.0') { throw 'Unsupported build' }
 $isProduction = -not [regex]::IsMatch($ls.CommandLine, '(?:^|\s)--inference_api_server_url(?:=|\s|$)')
 $flags = @{ '--cloud_code_endpoint'=$Cloud }
 if ($isProduction) {

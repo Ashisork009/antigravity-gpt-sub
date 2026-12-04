@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 export const ttlMs = 30000;
 export const clockSkewMs = 5000;
 const exec = promisify(execFile);
-export const appVersion = '2.36.0';
+export const appVersion = '2.38.0';
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const retryableRead = new Set(['EPERM', 'EBUSY', 'EACCES', 'ENOENT']);
 const retryableWrite = new Set(['EPERM', 'EBUSY', 'EACCES']);

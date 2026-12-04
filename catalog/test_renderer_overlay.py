@@ -58,22 +58,25 @@ class OverlayTests(unittest.TestCase):
                 js = out_dir / "main.js"
                 js.write_bytes(transformed)
                 subprocess.run(["node", "--check", str(js)], check=True, capture_output=True)
-                orig_fn = original[original.index(b"function Ehc("):original.index(b"function Ghc(")]
+                orig_fn = original[original.index(b"function mkc("):original.index(b"function okc(")]
 
-                def picker_branch(data):
-                    start = data.index(b"var V=L?void 0:ZW(a,f)")
-                    end = data.index(b"};var zjd=", start)
+                def builder_slice(data):
+                    start = data.index(b"function Ilc(")
+                    end = data.index(b"function Klc(", start)
                     return data[start:end].decode()
 
-                group = original[original.index(b"const R8b="):original.index(b"function f9b(")].decode()
-                history = transformed[transformed.index(b"function Gvc("):transformed.index(b"function Ivc(")]
+                picker_start = original.index(b'if(v.kind==="effortGroup"){')
+                picker_branch = original[picker_start:original.index(b"};var YCd=", picker_start)].decode()
+                group = original[original.index(b"const Nkc="):original.index(b"function alc(")].decode()
+                history = transformed[transformed.index(b"function dLc("):transformed.index(b"function fLc(")]
                 payload = {
                     "hook": overlay.HOOK.decode(),
                     "history": history.decode(),
                     "status": orig_fn.decode(),
                     "group": group,
-                    "before": picker_branch(original),
-                    "after": picker_branch(transformed),
+                    "builderBefore": builder_slice(original),
+                    "builderAfter": builder_slice(transformed),
+                    "pickerBranch": picker_branch,
                 }
                 result = subprocess.run(
                     ["node", "overlay_hook_test.cjs"],

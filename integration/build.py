@@ -13,8 +13,8 @@ HERE=Path(__file__).resolve().parent
 SRC=HERE.parent
 OLD=SRC/'vendor/v33-base'
 RELEASES=SRC/'release'
-VERSION='0.6.0'
-HOST_VERSION='2.36.0'
+VERSION='0.6.1'
+HOST_VERSION='2.38.0'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def put(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -121,7 +121,7 @@ def populate(target,fixture):
         require(fragment.count(key)==1,'Unexpected host template')
         fragment=fragment.replace(key,value)
     first=b'async function startLanguageServer(port, csrf, options = {}) {'
-    before=b'    const loginShellEnv = await shellEnvReads.take();'
+    before=b"    if (_intentionalTermination) {\\n        throw new Error('Language server startup aborted during shutdown');\\n    }"
     after=b'        // Point the LS at the main process'
     for anchor in [first,before,after]: require(source.count(anchor)==1,'Ambiguous host entry point')
     source=source.replace(first,fragment.encode()+b'\\n'+first)

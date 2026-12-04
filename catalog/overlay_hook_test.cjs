@@ -1,21 +1,22 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const {hook,history,status,group,before,after} = JSON.parse(fs.readFileSync(0,'utf8'));
+const {hook,history,status,group,builderBefore,builderAfter,pickerBranch} = JSON.parse(fs.readFileSync(0,'utf8'));
 function checkEffortSubmenu(){
   const input=['high','max','low','medium','xhigh'];
   const canonical=['low','medium','high','xhigh','max'];
   const labels={low:'Low',medium:'Medium',high:'High',xhigh:'Extra High',max:'Max',minimal:'Minimal',adaptive:'Adaptive',ultra:'Ultra'};
-  const components=Object.fromEntries(['OQ','PQ','EQ','FQ','HQ','KQ','GQ','D5','wjd','iz','XK'].map(name=>[name,name]));
-  function render(family,branch,withContext,published=input){
+  const components=Object.fromEntries(['FO','GO','qV','VCd','C4','xO','dA','TI','yO','AO','BO'].map(name=>[name,name]));
+  function render(family,builder,withContext,published=input){
     const options=published.map((level,i)=>({modelId:family+'-'+level,label:family+' ('+labels[level]+')',value:1000+i}));
     const groups={[family]:{displayName:'Example',defaultThinkingSuffix:'medium',
       supportedThinkingLevels:published.map(effort=>({thinkingSuffix:effort,thinkingDisplayName:labels[effort]}))}};
     let choice;
-    const script=group+'\nconst f=Z8b(options,groups); (function(){'+branch+'})()';
+    const script=group+'\n'+builder+'\nconst f=Vkc(options,groups); const v=Jlc({model:a,selectedModel:c,effortIndex:f,hideThinkingEffort:false,isBestOfNEnabled:false,collapseOrchestrators:false}); (function(){'+pickerBranch+'})()';
     const result=vm.runInNewContext(script,{...components,options,groups,a:options[0],c:options[3],
-      L:false,g:false,P:false,Q:false,q:false,A:undefined,S:null,E:false,I:'test',O:false,U:false,R:()=>{},
-      p:withContext,H:'context-option',J:undefined,Uac:()=>true,wj:(...xs)=>xs.filter(Boolean).join(' '),b:option=>{choice=option},
+      H:{Model:{UNSPECIFIED:0}},pV:()=>undefined,jV:()=>false,
+      S:false,T:null,J:false,w:undefined,p:false,N:'test',q:withContext,K:'context-option',L:undefined,
+      Z:false,U:'',R:false,X:null,E:undefined,$mc:()=>true,b:option=>{choice=option},
       F:{createElement:(kind,props,...children)=>({kind,props,children:children.flat()})}});
     const nodes=[];
     function walk(el){if(!el||typeof el!=='object')return;nodes.push(el);el.children.forEach(walk)}
@@ -23,9 +24,9 @@ function checkEffortSubmenu(){
     const effortRows=nodes.filter(el=>el.props?.['data-testid']==='model-selector-effort-option');
     const rows=effortRows.map(el=>el.props['data-effort']);
     for(const row of effortRows)assert.equal(row.children[0],labels[row.props['data-effort']]);
-    if(withContext)nodes.find(el=>el.kind==='FQ'&&el.props.key==='xhigh').props.onClick();
+    if(withContext)nodes.find(el=>el.kind==='yO'&&el.props.key==='xhigh').props.onClick();
     else{
-      const menu=nodes.find(el=>el.kind==='HQ');
+      const menu=nodes.find(el=>el.kind==='AO');
       assert.equal(menu.props.value,'medium');
       menu.props.onValueChange('xhigh');
     }
@@ -34,12 +35,12 @@ function checkEffortSubmenu(){
   }
   for(const mode of [false,true]) {
     for(const family of ['codex-gpt-6.2-sol','codex-gpt-6.2-astra']){
-      assert.deepEqual(render(family,before,mode),input);
-      assert.deepEqual(render(family,after,mode),canonical);
+      assert.deepEqual(render(family,builderBefore,mode),input);
+      assert.deepEqual(render(family,builderAfter,mode),canonical);
     }
     for(const family of ['gemini-native','gpt-oss-120b'])
-      assert.deepEqual(render(family,after,mode),render(family,before,mode));
-    assert.deepEqual(render('codex-gpt-6.2-test',after,mode,[...input,'adaptive','ultra','minimal']),
+      assert.deepEqual(render(family,builderAfter,mode),render(family,builderBefore,mode));
+    assert.deepEqual(render('codex-gpt-6.2-test',builderAfter,mode,[...input,'adaptive','ultra','minimal']),
       ['minimal',...canonical,'adaptive']);
   }
 }
@@ -51,12 +52,12 @@ async function test(){
   const slug='codex-gpt-6.2-sol-medium',native={modelId:'gemini',value:4,label:'Gemini'};
   const restored={modelId:slug,value:72,label:'GPT-6.2 Sol (Medium)'};
   const scope={
-    e: value => value, vl:()=>auth,m:false,b:'cid',n:{},y:false,J:false,k:native,bC:{},G:{Model:{UNSPECIFIED:0}},
-    Cl:()=>previousConfig,Bl:select=>select(state),Wo:()=>({stepCount:4}),ED:()=>scope.options,options:[native],
+    e: value => value, Xl:()=>auth,m:false,b:'cid',n:{},B:false,L:false,k:native,fC:{},H:{Model:{UNSPECIFIED:0}},
+    dm:()=>previousConfig,cm:select=>select(state),tp:()=>({stepCount:4}),GD:()=>scope.options,options:[native],
     F:{useEffect(cb){fn=cb},useContext(){return agent},useState(){return [expired,next=>{expired=next}]}},
-    N:{getState(){return state},dispatch(x){dispatches.push(x)}},
-    lk: () => new Map(), aX: () => false, W3a: () => undefined, V3a: () => undefined, Z3a: value => value,
-    pwa:value=>value, MD:value=>value, ic:value=>value, console, Eh:class extends Error{},
+    S:{getState(){return state},dispatch(x){dispatches.push(x)}},
+    Kk: () => new Map(), iV: () => false, w9a: () => undefined, v9a: () => undefined, z9a: value => value,
+    Dwa:value=>value, ND:value=>value, vc:value=>value, console, Th:class extends Error{},
     setTimeout(cb,ms){const timer=()=>cb();timers.set(timer,ms);return timer},clearTimeout(timer){timers.delete(timer)}
   };
   const agent={getUserStatus(){return new Promise(resolve=>replies.push(resolve))}};
@@ -76,10 +77,10 @@ async function test(){
   previousConfig={modelName:slug,planModel:18};render();
   assert.equal(replies.length,5,'restoring a subscription fetches immediately with the picker closed');
   assert.match(button.label,/恢复/);assert.equal(timers.size,7);
-  // When modelSelectorLock is active (J===true), keep the lock label instead of overriding it.
-  scope.J=true;scope.k={label:'Locked model',value:0};render();
+  // When modelSelectorLock is active (L===true), keep the lock label instead of overriding it.
+  scope.L=true;scope.k={label:'Locked model',value:0};render();
   assert.equal(button.label,'Locked model');assert.equal(timers.size,0);
-  scope.J=false;scope.k=native;render();
+  scope.L=false;scope.k=native;render();
   assert.equal(replies.length,6);assert.match(button.label,/恢复/);
   const cfg={plannerConfig:{planModel:72}},row={plannerConfig:previousConfig};
   const source={trajectorySlice:{generatorMetadatasInSlice:[row],totalStepsLength:4,totalGeneratorMetadataLength:1}};
@@ -88,8 +89,8 @@ async function test(){
   assert.throws(()=>scope.agResumeGuard(undefined,state,'cid',native,cfg),/历史/);
   const sameOldSlot={modelId:'vendor-native',label:'Native slot',modelOrAlias:{choice:{case:'model',value:18}}};
   const moved={modelId:slug,label:restored.label,modelOrAlias:{choice:{case:'model',value:72}}};
-  assert.equal(scope.Hvc(source,[sameOldSlot,moved],row).modelLabel,restored.label);
-  assert.equal(scope.Hvc(source,[sameOldSlot],row).modelLabel,undefined);
+  assert.equal(scope.eLc(source,[sameOldSlot,moved],row).modelLabel,restored.label);
+  assert.equal(scope.eLc(source,[sameOldSlot],row).modelLabel,undefined);
   scope.options=[native,restored];scope.k=restored;render();
   assert.equal(button,restored);assert.equal(timers.size,0);
   assert.doesNotThrow(()=>guard(restored,cfg));

@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-在 **Windows 版 Google Antigravity（`2.36.0`）** 中通过 OpenAI 官方 **Sign in with ChatGPT（SIWC）** 订阅授权，原生直接使用 **GPT-6.2 Sol** / **GPT-6.2 Astra** 等模型——支持多推理等级、流式思考摘要、**90%–98%+ 前缀缓存命中率**、原生工具调用、子代理、Swarm 蜂群、跨厂商无损热切换，以及面板内置的**中英双语协作工作流 Skill 热插拔开关**。
+在 **Windows 版 Google Antigravity（`2.38.0`）** 中通过 OpenAI 官方 **Sign in with ChatGPT（SIWC）** 订阅授权，原生直接使用 **GPT-6.2 Sol** / **GPT-6.2 Astra** 等模型——支持多推理等级、流式思考摘要、**90%–98%+ 前缀缓存命中率**、原生工具调用、子代理、Swarm 蜂群、跨厂商无损热切换，以及面板内置的**中英双语协作工作流 Skill 热插拔开关**。
 
 无需外部代理进程、无需额外 API 计费，与汉化等第三方本地补丁和平共存，一键可逆还原。
 
@@ -10,7 +10,7 @@
 
 ## 核心特性
 
-- **原生适配 Antigravity `2.36.0`**：直接在 Antigravity 对话输入框与 Swarm 面板中选择 `codex-gpt-6.2-{sol,astra}-{low,medium,high,xhigh,max}`，内置设置侧边面板自由勾选模型、推理等级并支持一键「刷新目录」（网络/代理短暂抖动保留已缓存模型列表，不再误清空）。
+- **原生适配 Antigravity `2.38.0`（`v0.6.1` 更新）**：直接在 Antigravity 对话输入框与 Swarm 面板中选择 `codex-gpt-6.2-{sol,astra}-{low,medium,high,xhigh,max}`，内置设置侧边面板自由勾选模型、推理等级并支持一键「刷新目录」（网络/代理短暂抖动保留已缓存模型列表，不再误清空）。
 - **256 MiB 本地请求体/SSE 兜底与 HTTP 413 语义修复（`v0.6.0` 新增）**：
   - 将本地回环路由的请求体收集、`gzip`/`br`/`deflate` 解压以及 SSE 事件缓冲上限从 `32 MiB` 统一提升至 V8 安全上限 `256 MiB`，消除含大量音频/图片的重媒体原生 Gemini 会话在本地层被误杀 `HTTP 413` 的问题；
   - 真正超限时准确返回 `413 request_payload_too_large`（原文与压缩解压超限一致），不再误报 `400 invalid_model_request` 或笼统的 `model_inference_failed`。
@@ -19,9 +19,9 @@
   - 连续 2 次瞬时超时或上游目录接口非 `401/403` 瞬时故障均不误删租约与有效路由绑定；用户显式禁用插件、取消勾选模型或收到 `401/403` 时仍保持 `200ms` 级立即吊销。
 - **仅校版本号、与汉化补丁共存，并支持自定义安装目录自动发现**：
   - 默认定位 `%LOCALAPPDATA%\Programs\antigravity`，同时自动读取官方 NSIS 安装器注册表 `HKCU/HKLM\Software\121a0be4-63bd-531e-acf8-fc3924c7e984\InstallLocation`，兼容自定义安装路径；
-  - 仅校验 Antigravity 宿主版本号（`2.36.0`）与精准代码注入锚点，不再强校验 `Antigravity.exe`、`language_server.exe`、`app.asar` 的整包哈希；
+  - 仅校验 Antigravity 宿主版本号（`2.38.0`）与精准代码注入锚点，不再强校验 `Antigravity.exe`、`language_server.exe`、`app.asar` 的整包哈希；
   - 从本机 `language_server.exe` 动态提取内嵌前端包并仅替换逻辑锚点，`app.asar` 也仅注入 `dist/languageServer.js`——无论先装汉化还是后装汉化，安装、升级、回滚、卸载均 100% 保留原有汉化改动；
-  - 支持 Antigravity 自动更新（如 `2.35.x → 2.36.0`）后的一键无缝迁移，原有 ChatGPT 订阅登录、模型偏好与 Skill 配置全部保留。
+  - 支持 Antigravity 自动更新（如 `2.35.x / 2.36.0 → 2.38.0`）后的一键无缝迁移，原有 ChatGPT 订阅登录、模型偏好与 Skill 配置全部保留。
 - **内置可开关的中英双语协作 Skill**：
   - 解决 Antigravity 原生全局 Skill 挂载后常驻无法关闭的痛点——在设置侧边面板直接提供 **协作工作流 Skill（`gpt-swarm-workflow`）** 开关（默认关闭）与 **中文 / English** 实时切换，下一轮对话立即生效；
   - 内置 GPT-6.2 Sol/Astra 档位策略、反过度防御审稿清单、文档/审美权责边界、弹性蜂群编排及五大专项蓝图（大型重构测试、数学建模仿真、3D/CAD 参数化建模、前端 UI、深度技术调研）；
@@ -41,7 +41,7 @@
 
 - **普通用户（直接使用发布包）**：
   - Windows 10 / 11
-  - Antigravity 桌面端 **`2.36.0`**（原版或已打汉化补丁均可）
+  - Antigravity 桌面端 **`2.38.0`**（原版或已打汉化补丁均可）
   - Python **`3.11+`**（仅使用标准库；日常运行复用 Antigravity 自带运行时，不依赖系统 Node 或独立代理）
 - **开发者（源码构建与测试）**：
   - Python **`3.11+`**
@@ -51,7 +51,7 @@
 
 ## 快速安装（推荐直接用发布包）
 
-1. 在 [Releases](https://github.com/Ashisork009/antigravity-gpt-sub/releases) 页面下载 **`antigravity-gpt-sub-v0.6.0-windows.zip`** 并完整解压到本地文件夹。
+1. 在 [Releases](https://github.com/Ashisork009/antigravity-gpt-sub/releases) 页面下载 **`antigravity-gpt-sub-v0.6.1-windows.zip`** 并完整解压到本地文件夹。
 2. 直接双击目录内的 **`双击安装或管理.cmd`**（推荐使用普通用户权限即可）。
 3. 按提示直接回车，脚本会自动关闭 Antigravity、完成部署或从旧宿主版本无缝迁移并重新打开软件。
 4. 重启后打开 **个性化定制 → 已安装插件 → Codex 订阅模型 → UI Plugins → 模型与推理等级 → 在侧边面板中打开**，点击 **Continue with ChatGPT** 在官方页面完成授权即可使用。
@@ -100,7 +100,7 @@ python -B integration/build.py
 
 ## 免责声明
 
-本项目为独立社区适配项目，面向 Windows 版 Antigravity `2.36.0`，与 Google 及 OpenAI 无任何官方关联。使用前请遵守相应平台的服务条款。
+本项目为独立社区适配项目，面向 Windows 版 Antigravity `2.38.0`，与 Google 及 OpenAI 无任何官方关联。使用前请遵守相应平台的服务条款。
 
 ## 开源协议
 
